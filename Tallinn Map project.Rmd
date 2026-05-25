@@ -1,0 +1,106 @@
+---
+title: "Medieval Tallinn: A Digital Humanities Map"
+author: "Joosep Christensen"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+library(leaflet)
+```
+
+# Medieval Tallinn Map
+
+This map explores key medieval sites in Tallinn’s Old Town, focusing on governance, religion, trade, and defense. It highlights the compact spatial structure of a Hanseatic medieval city.
+
+---
+
+## Dataset
+
+```{r}
+places <- data.frame(
+  name = c(
+    "Toompea Castle",
+    "Tallinn City Wall (Linnamüür)",
+    "Tallinn Town Hall",
+    "Town Hall Square (Raekoja plats)",
+    "St. Olaf's Church",
+    "St. Nicholas' Church (Niguliste)",
+    "Great Guild Hall"
+  ),
+
+  lat = c(
+    59.4359,
+    59.4383,
+    59.4370,
+    59.4378,
+    59.4411,
+    59.43594,
+    59.43839
+  ),
+
+  lng = c(
+    24.7380,
+    24.7406,
+    24.7451,
+    24.7454,
+    24.7482,
+    24.74208,
+    24.74472
+  ),
+
+  type = c(
+    "Governance",
+    "Defense",
+    "Governance",
+    "Civic",
+    "Religious",
+    "Religious",
+    "Trade"
+  )
+)
+```
+
+---
+
+## Color mapping
+
+```{r}
+places$color <- c(
+  "darkblue",
+  "black",
+  "darkblue",
+  "orange",
+  "darkgreen",
+  "darkgreen",
+  "red"
+)
+```
+
+---
+
+## Interactive Map
+
+```{r}
+leaflet(places) %>%
+  addProviderTiles("CartoDB.Positron") %>%
+  
+  setView(
+    lng = 24.745,
+    lat = 59.4375,
+    zoom = 15
+  ) %>%
+  
+  addCircleMarkers(
+    ~lng,
+    ~lat,
+    
+    radius = 7,
+    color = ~color,
+    fillOpacity = 0.9,
+    
+    popup = ~paste0(
+      "<b>", name, "</b><br>",
+      type
+    )
+  )
+```
